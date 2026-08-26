@@ -122,6 +122,21 @@
           scroll-behavior: auto;
         }
       }
+      /* Brilho do card da oferta principal.
+         Fica em ::before para nao contar como filho no subgrid. */
+      .card-glow::before {
+        content: "";
+        position: absolute;
+        top: -6rem;
+        left: 50%;
+        width: 18rem;
+        height: 12rem;
+        transform: translateX(-50%);
+        border-radius: 9999px;
+        background: rgb(245 158 11 / 0.15);
+        filter: blur(64px);
+        pointer-events: none;
+      }
       /* Pulso suave no CTA */
       @keyframes ctaPulse {
         0%,
@@ -1101,114 +1116,217 @@
       class="bg-gradient-to-b from-slate-900 to-slate-950 px-5 py-14 sm:py-20"
       id="oferta"
     >
-      <div class="mx-auto max-w-3xl">
+      <!-- Os dois cards dividem as mesmas faixas horizontais (subgrid):
+           nome, preco, botao e rodape ficam sempre na mesma altura. -->
+      <div
+        class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2 lg:grid-rows-[repeat(8,auto)] lg:gap-y-0"
+      >
+        <!-- ---------------------------------------------------------
+             CARD 1 — E-BOOK (os textos ainda precisam ser
+             confirmados com o cliente; o link de checkout ja e o real)
+        --------------------------------------------------------- -->
         <div
-          class="fade-in-element relative overflow-hidden rounded-3xl border-2 border-amber-500/60 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-center shadow-2xl shadow-amber-900/20 sm:p-8"
+          class="fade-in-element relative overflow-hidden rounded-3xl border-2 border-slate-700 bg-slate-900/70 p-6 text-center shadow-xl shadow-slate-950/40 sm:p-8 lg:col-start-1 lg:row-[1_/_9] lg:grid lg:grid-rows-subgrid"
         >
-          <span
-            class="pointer-events-none absolute -top-24 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full bg-amber-500/15 blur-3xl"
-            aria-hidden="true"
-          ></span>
+          <!-- 1. Chapéu -->
+          <p
+            class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400"
+          >
+            Comece pelo mais simples
+          </p>
 
-          <div class="relative">
-            <p
-              class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400"
+          <!-- 2. Nome do produto -->
+          <h3 class="mt-4 text-xl font-black text-slate-100 sm:text-2xl">
+            E-book<br />
+            <span class="text-base font-bold text-slate-300 sm:text-lg"
+              >Primeiros passos para sair do fundo do poço</span
             >
-              Comece hoje mesmo
-            </p>
+          </h3>
 
-            <p
-              class="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-slate-400"
+          <!-- 3. Descrição -->
+          <p
+            class="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-400"
+          >
+            O E-book que vai abrir sua visão para tomar as melhores decisões da sua vida. Para ler no celular no seu tempo.
+          </p>
+
+          <!-- 4. Linha acima do preço -->
+          <p
+            class="mt-7 flex flex-wrap items-center justify-center gap-2 text-sm text-slate-400"
+          >
+            <span
+              class="rounded-md bg-slate-700/60 px-2 py-0.5 text-xs font-bold text-slate-300"
+              >Versão em texto</span
             >
-              São 30 vídeos-guia e 60 tarefas guiadas para reconstruir, um dia
-              de cada vez, o que a dependência levou embora. Comece hoje, mude
-              em 30 dias.
-            </p>
+            <span>por apenas</span>
+          </p>
 
-            <div class="mt-7">
-              <p
-                class="flex flex-wrap items-center justify-center gap-2 text-sm text-slate-400"
-              >
-                <span class="line-through">De R$ 999</span>
-                <span
-                  class="rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300"
-                  >55% OFF</span
-                >
-                <span>por apenas</span>
-              </p>
-              <p
-                class="mt-1 flex items-start justify-center gap-1 text-5xl font-black leading-none tracking-tight text-amber-400 sm:text-6xl"
-              >
-                <span class="mt-1 text-2xl font-extrabold sm:mt-1.5 sm:text-3xl"
-                  >R$</span
-                >
-                449
-              </p>
-              <p class="mt-2 text-sm text-slate-400">
-                à vista ou em até 10x no cartão
-              </p>
-            </div>
-
-            <a
-              id="pay3"
-              href="#"
-              data-checkout
-              class="cta-pulse group mt-7 flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-5 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-lg sm:tracking-wide"
+          <!-- 5. Preço -->
+          <p
+            class="mt-1 flex items-start justify-center gap-1 text-5xl font-black leading-none tracking-tight text-slate-100 sm:text-6xl"
+          >
+            <span class="mt-1 text-2xl font-extrabold sm:mt-1.5 sm:text-3xl"
+              >R$</span
             >
-              Quero começar agora
-              <svg
-                class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h15m0 0-6-6m6 6-6 6" />
-              </svg>
-            </a>
+            27,90
+          </p>
 
-            <p class="mt-4 text-xs text-slate-400">
-              🔒 Pagamento seguro • Acesso enviado por e-mail após a confirmação
-            </p>
+          <!-- 6. Linha abaixo do preço -->
+          <p class="mt-2 text-sm text-slate-400">pagamento único</p>
 
-            <div
-              class="mt-6 flex items-start gap-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-left"
+          <!-- 7. Botão -->
+          <a
+            id="pay-ebook"
+            href="#"
+            data-checkout-ebook
+            class="group mt-7 flex w-full items-center justify-center gap-2.5 rounded-xl border border-amber-500/50 bg-transparent px-6 py-5 text-center text-sm font-extrabold uppercase tracking-normal text-amber-400 transition hover:border-amber-400 hover:bg-amber-500/10 sm:text-lg sm:tracking-wide"
+          >
+            Quero o e-book
+            <svg
+              class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
             >
-              <span
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
-              >
-                <svg
-                  class="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 3 4.5 6v6c0 4.2 3.2 7.9 7.5 9 4.3-1.1 7.5-4.8 7.5-9V6L12 3Z"
-                  />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </span>
-              <div>
-                <p class="text-sm font-bold text-emerald-300">
-                  Garantia de 7 dias
-                </p>
-                <p class="mt-1 text-xs leading-relaxed text-emerald-100/80">
-                  Entre e comece os primeiros dias. Se sentir que não é para
-                  você, é só pedir o reembolso em até 7 dias e receber seu
-                  dinheiro de volta. O risco é nosso.
-                </p>
-              </div>
-            </div>
-          </div>
+              <path d="M4 12h15m0 0-6-6m6 6-6 6" />
+            </svg>
+          </a>
+
+          <!-- 8. Selo de segurança -->
+          <p class="mt-4 text-xs text-slate-400">
+            🔒 Pagamento seguro • E-book enviado por e-mail após a confirmação
+          </p>
         </div>
+
+        <!-- ---------------------------------------------------------
+             CARD 2 — PROGRAMA COMPLETO (oferta principal)
+        --------------------------------------------------------- -->
+        <div
+          class="card-glow fade-in-element relative overflow-hidden rounded-3xl border-2 border-amber-500/60 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-center shadow-2xl shadow-amber-900/20 sm:p-8 lg:col-start-2 lg:row-[1_/_9] lg:grid lg:grid-rows-subgrid"
+        >
+          <!-- 1. Chapéu -->
+          <p
+            class="relative text-xs font-bold uppercase tracking-[0.2em] text-amber-400"
+          >
+            Comece hoje mesmo
+          </p>
+
+          <!-- 2. Nome do produto -->
+          <h3
+            class="relative mt-4 text-xl font-black text-slate-100 sm:text-2xl"
+          >
+            Programa completo<br />
+            <span class="text-base font-bold text-slate-300 sm:text-lg"
+              >30 Dias Para Sair do Fundo do Poço</span
+            >
+          </h3>
+
+          <!-- 3. Descrição -->
+          <p
+            class="relative mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-400"
+          >
+            São 30 vídeos-guia e 60 tarefas guiadas para reconstruir, um dia de
+            cada vez, o que a dependência levou embora. Comece hoje, mude em 30
+            dias.
+          </p>
+
+          <!-- 4. Linha acima do preço -->
+          <p
+            class="mt-7 flex flex-wrap items-center justify-center gap-2 text-sm text-slate-400"
+          >
+            <span class="line-through">De R$ 999</span>
+            <span
+              class="rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300"
+              >55% OFF</span
+            >
+            <span>por apenas</span>
+          </p>
+
+          <!-- 5. Preço -->
+          <p
+            class="mt-1 flex items-start justify-center gap-1 text-5xl font-black leading-none tracking-tight text-amber-400 sm:text-6xl"
+          >
+            <span class="mt-1 text-2xl font-extrabold sm:mt-1.5 sm:text-3xl"
+              >R$</span
+            >
+            449
+          </p>
+
+          <!-- 6. Linha abaixo do preço -->
+          <p class="mt-2 text-sm text-slate-400">
+            à vista ou em até 10x no cartão
+          </p>
+
+          <!-- 7. Botão -->
+          <a
+            id="pay3"
+            href="#"
+            data-checkout
+            class="cta-pulse group mt-7 flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-5 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-lg sm:tracking-wide"
+          >
+            Quero começar agora
+            <svg
+              class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h15m0 0-6-6m6 6-6 6" />
+            </svg>
+          </a>
+
+          <!-- 8. Selo de segurança -->
+          <p class="mt-4 text-xs text-slate-400">
+            🔒 Pagamento seguro • Acesso enviado por e-mail após a confirmação
+          </p>
+        </div>
+      </div>
+
+      <!-- Garantia: fora dos cards, para que os dois fiquem iguais.
+           O texto deixa claro que ela vale para o programa completo. -->
+      <div
+        class="fade-in-element mx-auto mt-6 flex max-w-5xl items-start gap-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-left sm:items-center"
+      >
+        <span
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 3 4.5 6v6c0 4.2 3.2 7.9 7.5 9 4.3-1.1 7.5-4.8 7.5-9V6L12 3Z"
+            />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </span>
+        <div>
+          <p class="text-sm font-bold text-emerald-300">
+            Garantia de 7 dias no programa completo
+          </p>
+          <p class="mt-1 text-xs leading-relaxed text-emerald-100/80">
+            Entre e comece os primeiros dias. Se sentir que não é para você, é
+            só pedir o reembolso em até 7 dias e receber seu dinheiro de volta.
+            O risco é nosso.
+          </p>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-3xl">
 
         <!-- FAQ -->
         <h3
@@ -1369,6 +1487,10 @@
         // 1) Link do checkout (Hotmart, Kiwify, Eduzz, Monetizze...)
         CHECKOUT_URL: "https://pay.kiwify.com.br/SzhQL9a",
 
+        // 1b) Link do checkout do E-BOOK (R$ 27,90)
+        //     Se ficar vazio, o botao do e-book fica desativado.
+        CHECKOUT_URL_EBOOK: "https://pay.kiwify.com.br/U8Yavgn",
+
         // 2) Vídeo local (coloque o arquivo na pasta /video)
         VIDEO_SRC: "video/apresentacao.mp4",
 
@@ -1376,7 +1498,7 @@
         VIDEO_POSTER: "img/video-thumb.webp",
 
         // 4) Meta Pixel — deixe "" para desativar
-        FB_PIXEL_ID: "",
+        FB_PIXEL_ID: "1412863504055626",
 
         // 5) Google Analytics 4 — deixe "" para desativar
         GA4_ID: "",
@@ -1407,6 +1529,21 @@
             a.setAttribute("rel", "noopener");
           });
         }
+
+        // --- Aplica o link de checkout do e-book (oferta secundaria) ---
+        var ctasEbook = document.querySelectorAll("[data-checkout-ebook]");
+        ctasEbook.forEach(function (a) {
+          if (cfg.CHECKOUT_URL_EBOOK) {
+            a.setAttribute("href", cfg.CHECKOUT_URL_EBOOK);
+            a.setAttribute("rel", "noopener");
+          } else {
+            // Link ainda nao configurado: nao leva o visitante para lugar nenhum
+            a.setAttribute("aria-disabled", "true");
+            a.addEventListener("click", function (e) {
+              e.preventDefault();
+            });
+          }
+        });
 
         // --- Vídeo local: carrega o <video> só no clique (página mais rápida) ---
         var thumb = document.getElementById("video-thumb");
@@ -1525,11 +1662,23 @@
           if (!a) return;
           track("InitiateCheckout", {
             content_name: "30 dias para sair do fundo do poco",
-            value: 97.0,
+            value: 449.0,
             currency: "BRL",
             cta_id: a.id || "sem-id",
           });
           // não bloqueia a navegação
+        });
+
+        // --- InitiateCheckout do e-book (oferta secundaria) ---
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest("a[data-checkout-ebook]");
+          if (!a) return;
+          track("InitiateCheckout", {
+            content_name: "e-book 30 dias para sair do fundo do poco",
+            value: 27.9,
+            currency: "BRL",
+            cta_id: a.id || "sem-id",
+          });
         });
 
         // --- Lead ao clicar em CTA que só rola até a oferta ---
