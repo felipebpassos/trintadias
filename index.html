@@ -356,21 +356,24 @@
       id="promo-bar"
       href="#oferta"
       data-scroll-cta
-      class="sticky top-0 z-50 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 px-4 py-2 text-center text-slate-950 shadow-lg shadow-black/40"
+      class="sticky top-0 z-50 flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 px-3 py-1.5 text-center text-slate-950 shadow-lg shadow-black/40 sm:gap-x-3 sm:px-4 sm:py-2"
     >
+      <!-- No celular o texto encolhe para caber numa linha só: some o prefixo
+           "Oferta por tempo limitado", a bolinha e o rótulo "Termina em". -->
       <span
-        class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wide sm:text-sm"
+        class="flex items-center gap-2 whitespace-nowrap text-[10px] font-extrabold uppercase leading-none tracking-wide sm:text-sm"
       >
         <span
-          class="promo-dot h-2 w-2 shrink-0 rounded-full bg-slate-950"
+          class="promo-dot hidden h-2 w-2 shrink-0 rounded-full bg-slate-950 sm:block"
           aria-hidden="true"
         ></span>
-        Oferta por tempo limitado — de R$ 449 por R$ 199
+        <span class="hidden sm:inline">Oferta por tempo limitado — </span>de R$
+        449 por R$ 199
       </span>
 
-      <span class="flex items-center gap-1.5">
+      <span class="flex items-center gap-1.5 whitespace-nowrap">
         <span
-          class="text-[10px] font-bold uppercase tracking-wide text-slate-950/70 sm:text-xs"
+          class="hidden text-[10px] font-bold uppercase tracking-wide text-slate-950/70 sm:inline sm:text-xs"
           >Termina em</span
         >
         <span
@@ -380,23 +383,26 @@
           class="flex items-center gap-1 tabular-nums"
         >
           <span
-            class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-xs font-black text-amber-300 sm:text-sm"
+            class="rounded bg-slate-950/85 px-1 py-0.5 text-[11px] font-black leading-none text-amber-300 sm:rounded-md sm:px-1.5 sm:text-sm"
             ><span id="promo-h">48</span
-            ><span class="ml-0.5 text-[10px] font-bold text-amber-500/90"
+            ><span
+              class="ml-0.5 text-[9px] font-bold text-amber-500/90 sm:text-[10px]"
               >h</span
             ></span
           >
           <span
-            class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-xs font-black text-amber-300 sm:text-sm"
+            class="rounded bg-slate-950/85 px-1 py-0.5 text-[11px] font-black leading-none text-amber-300 sm:rounded-md sm:px-1.5 sm:text-sm"
             ><span id="promo-m">00</span
-            ><span class="ml-0.5 text-[10px] font-bold text-amber-500/90"
+            ><span
+              class="ml-0.5 text-[9px] font-bold text-amber-500/90 sm:text-[10px]"
               >m</span
             ></span
           >
           <span
-            class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-xs font-black text-amber-300 sm:text-sm"
+            class="rounded bg-slate-950/85 px-1 py-0.5 text-[11px] font-black leading-none text-amber-300 sm:rounded-md sm:px-1.5 sm:text-sm"
             ><span id="promo-s">00</span
-            ><span class="ml-0.5 text-[10px] font-bold text-amber-500/90"
+            ><span
+              class="ml-0.5 text-[9px] font-bold text-amber-500/90 sm:text-[10px]"
               >s</span
             ></span
           >
