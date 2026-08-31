@@ -137,6 +137,26 @@
         filter: blur(64px);
         pointer-events: none;
       }
+      /* Bolinha piscando da tarja promocional */
+      @keyframes promoDot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.35;
+          transform: scale(0.75);
+        }
+      }
+      .promo-dot {
+        animation: promoDot 1.6s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .promo-dot {
+          animation: none;
+        }
+      }
       /* Pulso suave no CTA */
       @keyframes ctaPulse {
         0%,
@@ -278,7 +298,7 @@
         "image": "https://30dias-para-sair-do-fundo-do-poco.com/img/og-cover.jpeg",
         "offers": {
           "@type": "Offer",
-          "price": "449.00",
+          "price": "199.00",
           "priceCurrency": "BRL",
           "availability": "https://schema.org/InStock",
           "url": "https://30dias-para-sair-do-fundo-do-poco.com/"
@@ -328,6 +348,62 @@
   </head>
 
   <body class="bg-slate-950 text-slate-100 antialiased">
+    <!-- ============================================================
+         TARJA PROMOCIONAL — promoção + contagem regressiva (48h)
+         O tempo é calculado no script lá embaixo ("Tarja promocional").
+    ============================================================ -->
+    <a
+      id="promo-bar"
+      href="#oferta"
+      data-scroll-cta
+      class="sticky top-0 z-50 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 px-4 py-2 text-center text-slate-950 shadow-lg shadow-black/40"
+    >
+      <span
+        class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wide sm:text-sm"
+      >
+        <span
+          class="promo-dot h-2 w-2 shrink-0 rounded-full bg-slate-950"
+          aria-hidden="true"
+        ></span>
+        Oferta por tempo limitado — de R$ 449 por R$ 199
+      </span>
+
+      <span class="flex items-center gap-1.5">
+        <span
+          class="text-[10px] font-bold uppercase tracking-wide text-slate-950/70 sm:text-xs"
+          >Termina em</span
+        >
+        <span
+          id="promo-countdown"
+          role="timer"
+          aria-label="Tempo restante da oferta"
+          class="flex items-center gap-1 tabular-nums"
+        >
+          <span
+            class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-xs font-black text-amber-300 sm:text-sm"
+            ><span id="promo-h">48</span
+            ><span class="ml-0.5 text-[10px] font-bold text-amber-500/90"
+              >h</span
+            ></span
+          >
+          <span
+            class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-xs font-black text-amber-300 sm:text-sm"
+            ><span id="promo-m">00</span
+            ><span class="ml-0.5 text-[10px] font-bold text-amber-500/90"
+              >m</span
+            ></span
+          >
+          <span
+            class="rounded-md bg-slate-950/85 px-1.5 py-0.5 text-xs font-black text-amber-300 sm:text-sm"
+            ><span id="promo-s">00</span
+            ><span class="ml-0.5 text-[10px] font-bold text-amber-500/90"
+              >s</span
+            ></span
+          >
+        </span>
+      </span>
+    </a>
+
     <!-- ============================================================
          DOBRA 1 — HERO (título + vídeo + CTA)
     ============================================================ -->
@@ -1113,7 +1189,7 @@
          DOBRA 5 — OFERTA + FAQ + CTA FINAL
     ============================================================ -->
     <section
-      class="bg-gradient-to-b from-slate-900 to-slate-950 px-5 py-14 sm:py-20"
+      class="scroll-mt-16 bg-gradient-to-b from-slate-900 to-slate-950 px-5 py-14 sm:py-20"
       id="oferta"
     >
       <!-- Os dois cards dividem as mesmas faixas horizontais (subgrid):
@@ -1238,10 +1314,10 @@
           <p
             class="mt-7 flex flex-wrap items-center justify-center gap-2 text-sm text-slate-400"
           >
-            <span class="line-through">De R$ 999</span>
+            <span class="line-through">De R$ 449</span>
             <span
               class="rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300"
-              >55% OFF</span
+              >56% OFF</span
             >
             <span>por apenas</span>
           </p>
@@ -1253,7 +1329,7 @@
             <span class="mt-1 text-2xl font-extrabold sm:mt-1.5 sm:text-3xl"
               >R$</span
             >
-            449
+            199
           </p>
 
           <!-- 6. Linha abaixo do preço -->
@@ -1491,6 +1567,11 @@
         //     Se ficar vazio, o botao do e-book fica desativado.
         CHECKOUT_URL_EBOOK: "https://pay.kiwify.com.br/U8Yavgn",
 
+        // 1c) Contagem regressiva da tarja: data (meia-noite de Brasília) em
+        //     que o contador zera pela primeira vez. Dali em diante ele zera
+        //     de 48 em 48h: 02/09, 04/09, 06/09... Formato AAAA-MM-DD.
+        PROMO_REF_DATE: "2026-09-02",
+
         // 2) Vídeo local (coloque o arquivo na pasta /video)
         VIDEO_SRC: "video/apresentacao.mp4",
 
@@ -1662,7 +1743,7 @@
           if (!a) return;
           track("InitiateCheckout", {
             content_name: "30 dias para sair do fundo do poco",
-            value: 449.0,
+            value: 199.0,
             currency: "BRL",
             cta_id: a.id || "sem-id",
           });
@@ -1690,6 +1771,56 @@
             cta_id: a.id || "sem-id",
           });
         });
+
+        // --- Tarja promocional: contagem regressiva de 48h ---
+        // A data em PROMO_REF_DATE e a meia-noite em que o contador zera pela
+        // primeira vez. Com a referencia em 02/09, no dia 01/09 as 20:30 a
+        // tarja mostra 03h 30m 00s. Chegando na meia-noite ela zera, fica
+        // parada em 00h 00m 00s por alguns segundos e reinicia em 48h — agora
+        // mirando 04/09, depois 06/09, e assim por diante, sem data final.
+        // Fuso de Brasilia (UTC-3, sem horario de verao) para todos os visitantes.
+        (function () {
+          var elH = document.getElementById("promo-h");
+          var elM = document.getElementById("promo-m");
+          var elS = document.getElementById("promo-s");
+          if (!elH || !elM || !elS) return;
+
+          var HORA = 3600000;
+          var CICLO = 48 * HORA;
+          var FUSO_BR = -3 * HORA;
+          // Quanto tempo o contador fica parado no zero antes de reiniciar.
+          var ESPERA_NO_ZERO = 5000;
+
+          // No relogio deslocado para Brasilia, "AAAA-MM-DD" cai exatamente na
+          // meia-noite daqui. Sem data valida, cai na meia-noite mais proxima.
+          var REF = Date.parse(cfg.PROMO_REF_DATE || "");
+          if (isNaN(REF)) REF = 0;
+
+          function pad(n) {
+            return n < 10 ? "0" + n : String(n);
+          }
+
+          function render() {
+            var agora = Date.now() + FUSO_BR;
+            // Quanto ja andou dentro do ciclo de 48h atual (0 -> 48h).
+            // O resto duplo mantem o valor positivo antes da data de referencia.
+            var decorrido = (((agora - REF) % CICLO) + CICLO) % CICLO;
+            // Logo apos a virada, segura o 00:00:00 na tela em vez de ja
+            // pular para 48h — assim da pra ver a contagem zerar.
+            var seg =
+              decorrido < ESPERA_NO_ZERO
+                ? 0
+                : Math.floor((CICLO - decorrido) / 1000); // 0 a 172799
+            elH.textContent = pad(Math.floor(seg / 3600));
+            elM.textContent = pad(Math.floor(seg / 60) % 60);
+            elS.textContent = pad(seg % 60);
+          }
+
+          render();
+          // Recalcula sempre pelo relogio: nao acumula atraso nem desalinha
+          // quando a aba fica em segundo plano.
+          setInterval(render, 250);
+        })();
       })();
     </script>
 
