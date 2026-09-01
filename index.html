@@ -1198,26 +1198,29 @@
       class="scroll-mt-16 bg-gradient-to-b from-slate-900 to-slate-950 px-5 py-14 sm:py-20"
       id="oferta"
     >
-      <!-- Os dois cards dividem as mesmas faixas horizontais (subgrid):
-           nome, preco, botao e rodape ficam sempre na mesma altura. -->
-      <div
-        class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2 lg:grid-rows-[repeat(8,auto)] lg:gap-y-0"
-      >
-        <!-- ---------------------------------------------------------
-             CARD 1 — E-BOOK (os textos ainda precisam ser
-             confirmados com o cliente; o link de checkout ja e o real)
-        --------------------------------------------------------- -->
+      <!-- So o card do programa fica ativo, entao o grid virou de uma coluna.
+           Para voltar os dois lado a lado (com o subgrid alinhando nome, preco,
+           botao e rodape na mesma altura), devolva aqui:
+           max-w-5xl lg:grid-cols-2 lg:grid-rows-[repeat(8,auto)] lg:gap-y-0 -->
+      <div class="mx-auto grid max-w-xl gap-6">
+        <!-- =========================================================
+             CARD 1 — E-BOOK — OFERTA DESATIVADA (comentada a pedido).
+             A página vende só o programa de 30 dias.
+             Para reativar: descomente o markup abaixo, devolva o grid
+             de 2 colunas no container acima e as classes de subgrid no
+             card do programa (há um lembrete lá também).
+
         <div
           class="fade-in-element relative overflow-hidden rounded-3xl border-2 border-slate-700 bg-slate-900/70 p-6 text-center shadow-xl shadow-slate-950/40 sm:p-8 lg:col-start-1 lg:row-[1_/_9] lg:grid lg:grid-rows-subgrid"
         >
-          <!-- 1. Chapéu -->
+           1. Chapéu
           <p
             class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400"
           >
             Comece pelo mais simples
           </p>
 
-          <!-- 2. Nome do produto -->
+           2. Nome do produto
           <h3 class="mt-4 text-xl font-black text-slate-100 sm:text-2xl">
             E-book<br />
             <span class="text-base font-bold text-slate-300 sm:text-lg"
@@ -1225,14 +1228,14 @@
             >
           </h3>
 
-          <!-- 3. Descrição -->
+           3. Descrição
           <p
             class="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-400"
           >
             O E-book que vai abrir sua visão para tomar as melhores decisões da sua vida. Para ler no celular no seu tempo.
           </p>
 
-          <!-- 4. Linha acima do preço -->
+           4. Linha acima do preço
           <p
             class="mt-7 flex flex-wrap items-center justify-center gap-2 text-sm text-slate-400"
           >
@@ -1243,7 +1246,7 @@
             <span>por apenas</span>
           </p>
 
-          <!-- 5. Preço -->
+           5. Preço
           <p
             class="mt-1 flex items-start justify-center gap-1 text-5xl font-black leading-none tracking-tight text-slate-100 sm:text-6xl"
           >
@@ -1253,10 +1256,10 @@
             27,90
           </p>
 
-          <!-- 6. Linha abaixo do preço -->
+           6. Linha abaixo do preço
           <p class="mt-2 text-sm text-slate-400">pagamento único</p>
 
-          <!-- 7. Botão -->
+           7. Botão
           <a
             id="pay-ebook"
             href="#"
@@ -1278,17 +1281,20 @@
             </svg>
           </a>
 
-          <!-- 8. Selo de segurança -->
+           8. Selo de segurança
           <p class="mt-4 text-xs text-slate-400">
             🔒 Pagamento seguro • E-book enviado por e-mail após a confirmação
           </p>
         </div>
+        ========================================================= -->
 
         <!-- ---------------------------------------------------------
              CARD 2 — PROGRAMA COMPLETO (oferta principal)
         --------------------------------------------------------- -->
+        <!-- Ao reativar o e-book, devolva aqui as classes do subgrid:
+             lg:col-start-2 lg:row-[1_/_9] lg:grid lg:grid-rows-subgrid -->
         <div
-          class="card-glow fade-in-element relative overflow-hidden rounded-3xl border-2 border-amber-500/60 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-center shadow-2xl shadow-amber-900/20 sm:p-8 lg:col-start-2 lg:row-[1_/_9] lg:grid lg:grid-rows-subgrid"
+          class="card-glow fade-in-element relative overflow-hidden rounded-3xl border-2 border-amber-500/60 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-center shadow-2xl shadow-amber-900/20 sm:p-8"
         >
           <!-- 1. Chapéu -->
           <p
@@ -1372,10 +1378,10 @@
         </div>
       </div>
 
-      <!-- Garantia: fora dos cards, para que os dois fiquem iguais.
-           O texto deixa claro que ela vale para o programa completo. -->
+      <!-- Garantia: fica fora do card. A largura acompanha a do card acima
+           (volte para max-w-5xl se reativar a oferta do e-book). -->
       <div
-        class="fade-in-element mx-auto mt-6 flex max-w-5xl items-start gap-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-left sm:items-center"
+        class="fade-in-element mx-auto mt-6 flex max-w-xl items-start gap-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-left sm:items-center"
       >
         <span
           class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
