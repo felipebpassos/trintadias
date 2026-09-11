@@ -72,8 +72,6 @@ CVV (188) estão na dobra 4 e no rodapé — não remova.
 ```
 trintadias/
 ├── index.html      # a página inteira (HTML + CSS + JS)
-├── css/
-│   └── tailwind.css  # classes do Tailwind já compiladas (gerado, não editar)
 ├── robots.txt
 ├── sitemap.xml
 ├── .htaccess       # gzip, cache e headers
@@ -82,11 +80,17 @@ trintadias/
 
 ## Tailwind compilado
 
-O CSS do Tailwind vem pronto em `css/tailwind.css` (24 KB). Antes a página
-carregava o `cdn.tailwindcss.com`: 398 KB de JavaScript que compilavam o CSS
-dentro do navegador antes de a tela pintar.
+O CSS do Tailwind vem pronto e **embutido no `index.html`**, entre os
+marcadores `tailwind:inicio` e `tailwind:fim`. Antes a página carregava o
+`cdn.tailwindcss.com`: 398 KB de JavaScript que compilavam o CSS dentro do
+navegador antes de a tela pintar.
 
-**Esse arquivo contém só as classes que estavam em uso quando foi gerado.**
+Ele chegou a ficar num arquivo separado (`css/tailwind.css`), mas em
+11/09/2026 o `index.html` subiu 55 segundos antes do CSS e, nessa janela, quem
+abriu o site viu a página sem estilo nenhum. Embutido, a página é um arquivo
+só: ou sobe inteira, ou não sobe — não existe estado quebrado no meio.
+
+**O bloco contém só as classes que estavam em uso quando foi gerado.**
 Ao acrescentar uma classe Tailwind nova no HTML — ou ao descomentar um trecho
 que usa classes hoje inativas, como o card do e-book — ela não terá efeito
 até o CSS ser gerado de novo. Para editar classes com segurança:
