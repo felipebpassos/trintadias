@@ -66,8 +66,19 @@
       rel="stylesheet"
     />
 
-    <!-- ===================== Tailwind ===================== -->
+    <!-- ===================== Tailwind =====================
+         O CSS ja vem pronto em css/tailwind.css (carregado no fim do <head>,
+         na mesma posicao em que o CDN injetava o estilo).
+
+         PARA MEXER NAS CLASSES DO HTML:
+         1. descomente a linha do CDN abaixo (ele gera o CSS na hora);
+         2. edite o que precisar e confira no navegador;
+         3. peca para gerar o css/tailwind.css de novo e comente o CDN outra vez.
+         Enquanto o CDN estiver ligado a pagina fica lenta: sao 398 KB de JS
+         que compilam o CSS dentro do navegador antes de pintar a tela.
+
     <script src="https://cdn.tailwindcss.com"></script>
+    ============================================================ -->
 
     <style>
       :root {
@@ -345,6 +356,11 @@
         ]
       }
     </script>
+
+    <!-- Classes do Tailwind ja compiladas. Fica por ultimo no <head> de
+         proposito: e exatamente onde o CDN injetava o <style>, entao a ordem
+         da cascata com o <style> da pagina continua identica. -->
+    <link rel="stylesheet" href="css/tailwind.css" />
   </head>
 
   <body class="bg-slate-950 text-slate-100 antialiased">
@@ -1207,6 +1223,10 @@
              Para reativar: descomente o markup abaixo, devolva o grid
              de 2 colunas no container acima e as classes de subgrid no
              card do programa (há um lembrete lá também).
+             ATENÇÃO: o css/tailwind.css é gerado só com as classes que
+             estão em uso. As classes lg: destes cards não estão nele,
+             então o CSS precisa ser gerado de novo — veja como no topo
+             do arquivo, no comentário do Tailwind.
 
         <div
           class="fade-in-element relative overflow-hidden rounded-3xl border-2 border-slate-700 bg-slate-900/70 p-6 text-center shadow-xl shadow-slate-950/40 sm:p-8 lg:col-start-1 lg:row-[1_/_9] lg:grid lg:grid-rows-subgrid"

@@ -72,15 +72,26 @@ CVV (188) estão na dobra 4 e no rodapé — não remova.
 ```
 trintadias/
 ├── index.html      # a página inteira (HTML + CSS + JS)
+├── css/
+│   └── tailwind.css  # classes do Tailwind já compiladas (gerado, não editar)
 ├── robots.txt
 ├── sitemap.xml
 ├── .htaccess       # gzip, cache e headers
 └── img/            # coloque aqui og-cover.jpg e o favicon
 ```
 
-## Opcional: Tailwind compilado
+## Tailwind compilado
 
-A página usa o Tailwind via CDN (`cdn.tailwindcss.com`), que é ótimo para
-publicar rápido, mas processa o CSS no navegador. Se quiser mais velocidade
-depois, dá para gerar um `style.css` estático com o Tailwind CLI e trocar a
-tag `<script src="https://cdn.tailwindcss.com">` por um `<link rel="stylesheet">`.
+O CSS do Tailwind vem pronto em `css/tailwind.css` (24 KB). Antes a página
+carregava o `cdn.tailwindcss.com`: 398 KB de JavaScript que compilavam o CSS
+dentro do navegador antes de a tela pintar.
+
+**Esse arquivo contém só as classes que estavam em uso quando foi gerado.**
+Ao acrescentar uma classe Tailwind nova no HTML — ou ao descomentar um trecho
+que usa classes hoje inativas, como o card do e-book — ela não terá efeito
+até o CSS ser gerado de novo. Para editar classes com segurança:
+
+1. Descomente a linha do CDN no `<head>` do `index.html` (ele volta a gerar
+   o CSS na hora, com a página mais lenta).
+2. Faça as alterações e confira no navegador.
+3. Peça para gerar o `css/tailwind.css` de novo e comente o CDN outra vez.
