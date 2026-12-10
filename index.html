@@ -186,6 +186,50 @@
           animation: none;
         }
       }
+      /* Celular: os botões do meio da página saem e fica só o botão fixo
+         (#cta-fixo). Ele some quando o botão da oferta (#pay3) entra na tela. */
+      @media (max-width: 639px) {
+        .cta-desktop {
+          display: none !important;
+        }
+      }
+      .cta-fixo {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 40;
+        padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+        background: linear-gradient(
+          to bottom,
+          rgba(2, 6, 23, 0),
+          rgba(2, 6, 23, 0.92) 35%
+        );
+        transition:
+          transform 0.35s ease,
+          opacity 0.35s ease,
+          visibility 0s linear 0s;
+      }
+      .cta-fixo.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(110%);
+        transition:
+          transform 0.35s ease,
+          opacity 0.35s ease,
+          visibility 0s linear 0.35s;
+      }
+      @media (min-width: 640px) {
+        .cta-fixo {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cta-fixo,
+        .cta-fixo.is-hidden {
+          transition: none;
+        }
+      }
       /* Luzes animadas do fundo da hero */
       .hero-glow {
         position: absolute;
@@ -847,7 +891,7 @@
         </div>
 
         <!-- CTA -->
-        <div class="mt-8">
+        <div class="cta-desktop mt-8">
           <a
             id="pay1"
             href="#oferta"
@@ -908,7 +952,7 @@
         </div>
 
         <!-- CTA direto para o checkout -->
-        <div class="fade-in-element mx-auto mt-10 max-w-3xl">
+        <div class="cta-desktop fade-in-element mx-auto mt-10 max-w-3xl">
           <a
             id="pay-familias"
             href="#"
@@ -976,7 +1020,7 @@
         </div>
 
         <!-- CTA direto para o checkout -->
-        <div class="fade-in-element mx-auto mt-10 max-w-3xl">
+        <div class="cta-desktop fade-in-element mx-auto mt-10 max-w-3xl">
           <a
             id="pay-familias2"
             href="#"
@@ -1082,7 +1126,7 @@
         </div>
 
         <!-- CTA direto para o checkout -->
-        <div class="fade-in-element mx-auto mt-10 max-w-3xl px-5">
+        <div class="cta-desktop fade-in-element mx-auto mt-10 max-w-3xl px-5">
           <a
             id="pay-depoimentos"
             href="#"
@@ -1363,7 +1407,7 @@
             id="pay1b"
             href="#oferta"
             data-scroll-cta
-            class="group flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 shadow-lg shadow-amber-500/20 transition duration-200 hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/30 sm:text-lg sm:tracking-wide"
+            class="cta-desktop group flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 shadow-lg shadow-amber-500/20 transition duration-200 hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/30 sm:text-lg sm:tracking-wide"
           >
             QUERO RECUPERAR A MINHA CASA E A MINHA PAZ
             <svg
@@ -1609,7 +1653,7 @@
           id="pay2"
           href="#oferta"
           data-scroll-cta
-          class="fade-in-element group mt-10 flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-base sm:tracking-wide"
+          class="cta-desktop fade-in-element group mt-10 flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-base sm:tracking-wide"
         >
           Quero dar o primeiro passo hoje
           <svg
@@ -2184,6 +2228,33 @@
     </footer>
 
     <!-- ============================================================
+         BOTÃO FIXO — só no celular (no computador fica escondido pelo CSS)
+         Some, com animação, quando o botão da oferta (#pay3) entra na tela.
+    ============================================================ -->
+    <div id="cta-fixo" class="cta-fixo">
+      <a
+        id="pay-fixo"
+        href="#"
+        data-checkout
+        class="cta-pulse group flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-lg sm:tracking-wide"
+      >
+        Quero ajuda agora
+        <svg
+          class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 12h15m0 0-6-6m6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- ============================================================
          CONFIGURAÇÃO — mexa só aqui
     ============================================================ -->
     <script>
@@ -2437,6 +2508,29 @@
           els.forEach(function (el) {
             el.classList.add("is-visible");
           });
+        }
+
+        // --- Botão fixo do celular: some quando o botão da oferta aparece ---
+        // Fica escondido enquanto #pay3 estiver na tela ou já tiver passado
+        // (o resto da página tem o botão final); volta se a pessoa subir.
+        var ctaFixo = document.getElementById("cta-fixo");
+        var ctaOferta = document.getElementById("pay3");
+        if (ctaFixo && ctaOferta) {
+          var fixoPendente = false;
+          var atualizaFixo = function () {
+            fixoPendente = false;
+            var apareceu =
+              ctaOferta.getBoundingClientRect().top < window.innerHeight;
+            ctaFixo.classList.toggle("is-hidden", apareceu);
+          };
+          var agendaFixo = function () {
+            if (fixoPendente) return;
+            fixoPendente = true;
+            requestAnimationFrame(atualizaFixo);
+          };
+          window.addEventListener("scroll", agendaFixo, { passive: true });
+          window.addEventListener("resize", agendaFixo);
+          atualizaFixo();
         }
 
         // --- Disparo unificado de eventos (Pixel + GA4) ---
