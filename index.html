@@ -7,13 +7,13 @@
     <meta name="color-scheme" content="dark" />
 
     <!-- ===================== SEO ===================== -->
-    <title>30 Dias Para Sair do Fundo do Poço | Programa de 30 dias</title>
+    <title>Sua Casa Sem Vício | Programa de 30 dias</title>
     <meta
       name="description"
       content="Programa de 30 dias para quem quer largar as drogas ou o álcool e para a família que não sabe mais o que fazer. Um passo por dia, com começo, meio e fim. Acesso pelo celular."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="30 Dias Para Sair do Fundo do Poço" />
+    <meta name="author" content="Sua Casa Sem Vício" />
     <link rel="canonical" href="https://30dias-para-sair-do-fundo-do-poco.com/" />
 
     <!-- Open Graph (WhatsApp / Facebook / Instagram) -->
@@ -21,9 +21,9 @@
     <meta property="og:locale" content="pt_BR" />
     <meta
       property="og:site_name"
-      content="30 Dias Para Sair do Fundo do Poço"
+      content="Sua Casa Sem Vício"
     />
-    <meta property="og:title" content="30 Dias Para Sair do Fundo do Poço" />
+    <meta property="og:title" content="Sua Casa Sem Vício" />
     <meta
       property="og:description"
       content="Um caminho simples, dia após dia, para quem quer parar — e para a família que já não sabe o que fazer."
@@ -33,16 +33,16 @@
       property="og:image"
       content="https://30dias-para-sair-do-fundo-do-poco.com/img/og-cover.jpeg"
     />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="853" />
+    <meta property="og:image:height" content="1108" />
     <meta
       property="og:image:alt"
-      content="30 Dias Para Sair do Fundo do Poço"
+      content="Sua Casa Sem Vício"
     />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="30 Dias Para Sair do Fundo do Poço" />
+    <meta name="twitter:title" content="Sua Casa Sem Vício" />
     <meta
       name="twitter:description"
       content="Um caminho simples, dia após dia, para quem quer parar — e para a família que já não sabe o que fazer."
@@ -246,6 +246,28 @@
           animation: none;
         }
       }
+      /* Textos da hero: cada linha do título ("Sua casa sem vício" /
+         "em 30 dias") cabe inteira em qualquer tela (a fonte acompanha a
+         largura), headline e subheadline quebram
+         em linhas equilibradas */
+      .hero-title {
+        font-size: clamp(1.25rem, 7.8vw, 3.75rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .hero-headline {
+        max-width: 34rem;
+        font-size: clamp(1.125rem, 4.8vw, 1.75rem);
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+      .hero-sub {
+        max-width: 36rem;
+        font-size: clamp(1rem, 3.8vw, 1.125rem);
+        line-height: 1.7;
+        text-wrap: pretty;
+      }
       /* Carrossel do criador */
       .carousel-slide {
         position: absolute;
@@ -282,6 +304,144 @@
           transition: none;
         }
       }
+      /* Depoimentos em vídeo (logo após a hero) */
+      .familias-grid {
+        display: grid;
+        gap: 32px;
+        max-width: 420px;
+        margin: 40px auto 0;
+      }
+      @media (min-width: 640px) {
+        .familias-grid {
+          grid-template-columns: 1fr 1fr;
+          max-width: none;
+          gap: 24px;
+        }
+      }
+      .familia-video {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+      }
+      .familia-solo-titulo {
+        margin-top: 64px;
+      }
+      .familia-solo {
+        max-width: 420px;
+        margin: 32px auto 0;
+      }
+      .familia-legenda {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: #e2e8f0;
+      }
+      .familia-legenda::before {
+        content: "";
+        flex-shrink: 0;
+        height: 6px;
+        width: 6px;
+        border-radius: 9999px;
+        background: #f59e0b;
+      }
+      .familia-frame {
+        overflow: hidden;
+        border-radius: 18px;
+        border: 1px solid #1e293b;
+        background: #000;
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+        aspect-ratio: 1 / 1;
+      }
+      .familia-frame video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      /* Depoimentos: prints do WhatsApp (modo escuro), entao a secao usa
+         os mesmos cinzas neutros das imagens em vez do slate azulado */
+      .depo-section {
+        background: linear-gradient(to bottom, #020617, #0b0b0c 22%, #0b0b0c 78%, #0f172a);
+      }
+      .depo-track {
+        position: relative;
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        padding: 4px 20px 8px;
+        scroll-padding: 0 20px;
+        align-items: center;
+      }
+      .depo-track::-webkit-scrollbar {
+        display: none;
+      }
+      .depo-slide {
+        flex: 0 0 80%;
+        max-width: 420px;
+        scroll-snap-align: center;
+        overflow: hidden;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        /* mesma cor do fundo dos prints: a sobra embaixo dos prints mais
+           baixos se mistura com a imagem */
+        background: #0d0d0d;
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+        /* altura igual para todos: proporção do print mais alto (720x806),
+           assim nenhum texto é cortado */
+        aspect-ratio: 720 / 806;
+        display: flex;
+        /* prints alinhados pelo topo: os textos começam na mesma altura */
+        align-items: flex-start;
+      }
+      .depo-slide img {
+        display: block;
+        width: 100%;
+        height: auto;
+        /* esfuma a base do print para não marcar a emenda */
+        -webkit-mask-image: linear-gradient(#000 95%, transparent);
+        mask-image: linear-gradient(#000 95%, transparent);
+      }
+      @media (min-width: 640px) {
+        .depo-slide {
+          flex-basis: calc(50% - 8px);
+        }
+      }
+      .depo-nav {
+        display: flex;
+        height: 40px;
+        width: 40px;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #1f1f1f;
+        color: #fff;
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          opacity 0.2s ease;
+      }
+      .depo-nav:hover {
+        border-color: rgba(245, 158, 11, 0.5);
+        color: #fbbf24;
+      }
+      .depo-nav:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .depo-track {
+          scroll-behavior: auto;
+        }
+      }
       details > summary {
         list-style: none;
         cursor: pointer;
@@ -299,17 +459,17 @@
       {
         "@context": "https://schema.org",
         "@type": "Product",
-        "name": "30 Dias Para Sair do Fundo do Poço",
+        "name": "Sua Casa Sem Vício",
         "description": "Programa de 30 dias para dependentes químicos e seus familiares. Um passo por dia, com começo, meio e fim.",
         "brand": {
           "@type": "Brand",
-          "name": "30 Dias Para Sair do Fundo do Poço"
+          "name": "Sua Casa Sem Vício"
         },
         "url": "https://30dias-para-sair-do-fundo-do-poco.com/",
         "image": "https://30dias-para-sair-do-fundo-do-poco.com/img/og-cover.jpeg",
         "offers": {
           "@type": "Offer",
-          "price": "197.00",
+          "price": "49.90",
           "priceCurrency": "BRL",
           "availability": "https://schema.org/InStock",
           "url": "https://30dias-para-sair-do-fundo-do-poco.com/"
@@ -323,10 +483,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Serve para quem usa ou para a família?",
+            "name": "É para quem usa ou para a família?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Para os dois. Uma parte é para quem quer parar e outra é para quem convive e não sabe mais o que fazer. Pode ser feito junto ou separado."
+              "text": "Para os dois, e funciona melhor quando fazem juntos. Cada dia tem uma tarefa para quem quer parar, uma para quem ama e a Ponte do Dia, que une os dois. Se só um lado quiser começar, o programa também funciona assim."
             }
           },
           {
@@ -334,15 +494,23 @@
             "name": "Preciso de computador?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Não. Funciona no celular, com internet simples. É só entrar e seguir o passo do dia."
+              "text": "Não. Tudo funciona no celular. Os vídeos são curtos de propósito: cabem até no pior dia."
             }
           },
           {
             "@type": "Question",
-            "name": "E se eu já tentei parar e não consegui?",
+            "name": "Já tentei parar várias vezes e não consegui. Vale a pena?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "É justamente para isso. O programa parte do zero, sem julgamento, com um passo pequeno por dia em vez de uma promessa grande de uma vez só."
+              "text": "Se você tentou só na força de vontade, o problema pode não ter sido você. Aqui você não depende de sentir vontade. Depende de dar um passo por dia, com alguém do lado. E tem 7 dias de garantia, sem risco."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Isso substitui tratamento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. É um acompanhamento de apoio, com base em fé e estrutura, e não substitui médico, psicólogo ou serviço de saúde. Em caso de overdose ou crise, ligue para o SAMU (192) ou procure um CAPS AD."
             }
           },
           {
@@ -350,7 +518,7 @@
             "name": "Quando recebo o acesso?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Logo após a confirmação do pagamento, o acesso chega no seu e-mail e você já pode começar o Dia 1."
+              "text": "Na hora. Logo depois da confirmação do pagamento, você recebe o acesso por e-mail e pode assistir ao Dia 1 ainda hoje."
             }
           }
         ]
@@ -392,10 +560,16 @@
           class="promo-dot hidden h-2 w-2 shrink-0 rounded-full bg-slate-950 sm:block"
           aria-hidden="true"
         ></span>
-        <span class="hidden sm:inline">Oferta por tempo limitado — </span>de R$
-        449 por apenas R$ 197
+        <span class="hidden sm:inline">Oferta por tempo limitado — </span>
+        de
+        <span class="line-through" style="text-decoration-thickness: 2px"
+          >R$ 197</span
+        >
+        por apenas R$ 49,90
       </span>
 
+      <!-- Relógio da oferta desativado (o script ignora se não achar os elementos).
+           Para reativar, basta remover este comentário.
       <span class="flex items-center gap-1.5 whitespace-nowrap">
         <span
           class="hidden text-[10px] font-bold uppercase tracking-wide text-slate-950/70 sm:inline sm:text-xs"
@@ -433,6 +607,7 @@
           >
         </span>
       </span>
+      -->
     </a>
 
     <!-- ============================================================
@@ -457,21 +632,27 @@
       </div>
 
       <div class="relative mx-auto max-w-3xl px-5 pb-14 pt-10 sm:pt-14">
-        <h1
-          class="text-center font-black uppercase leading-[0.95] tracking-tight"
-        >
-          <span class="block text-6xl text-amber-400 sm:text-7xl md:text-8xl"
-            >30 dias</span
-          >
-          <span class="mt-2 block text-2xl text-white sm:text-3xl md:text-4xl"
-            >para sair do fundo do poço</span
-          >
+        <h1 class="hero-title text-center font-black uppercase">
+          <span class="block">
+            <span class="text-white">Sua casa</span>
+            <span class="text-amber-400">sem vício</span>
+          </span>
+          <span class="block text-white">em 30 dias</span>
         </h1>
 
-        <p
-          class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-slate-300 sm:text-lg"
-        >
-          Um passo por dia, para quem já não aguenta mais a dor e as perdas causadas pelo vício nas drogas — e para a família que sofre calada, sem saber mais o que fazer por quem ama.
+        <p class="hero-headline mx-auto mt-5 text-center font-extrabold text-white">
+          O método que já ajudou
+          <span class="text-amber-400">mais de 1.000&nbsp;pessoas</span> a
+          superar o vício e reconstruir suas famílias.
+        </p>
+
+        <p class="hero-sub mx-auto mt-4 text-center text-slate-300">
+          Você já conversou, brigou, chorou, pagou dívida, acreditou de novo…
+          e viu tudo desmoronar outra vez. O problema nunca foi falta de amor.
+          Foi falta de direção. Neste método,
+          <strong class="text-white">quem usa e quem ama caminham juntos: um
+          passo por dia, por&nbsp;30&nbsp;dias,</strong> com atitudes práticas
+          que reconstroem a confiança dentro de casa.
         </p>
 
         <!-- VÍDEO -->
@@ -484,7 +665,7 @@
             <img
               id="video-thumb"
               src=""
-              alt="Assista ao vídeo de apresentação do programa 30 dias para sair do fundo do poço"
+              alt="Assista ao vídeo de apresentação do programa Sua Casa Sem Vício"
               class="h-full w-full object-cover opacity-95"
               loading="eager"
               decoding="async"
@@ -510,7 +691,7 @@
             </button>
           </div>
           <p class="mt-3 text-center text-xs text-slate-500">
-            O vídeo que, em poucos minutos, pode definir o seu futuro.
+            Assista antes de fechar esta página: o que eu descobri no fundo, e que virou a minha vida.
           </p>
         </div>
 
@@ -522,7 +703,7 @@
             data-scroll-cta
             class="cta-pulse group flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-lg sm:tracking-wide"
           >
-            Quero começar meus 30 dias
+            Quero o segredo para sair dessa
             <svg
               class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
               viewBox="0 0 24 24"
@@ -537,11 +718,113 @@
             </svg>
           </a>
           <p class="mt-3 text-center text-xs text-slate-400 sm:text-sm">
-            Acesso imediato • Funciona no celular • Sozinho ou com a família
+            Acesso imediato · Pelo celular · Dependente e família juntos · 7 dias de garantia
           </p>
         </div>
       </div>
     </header>
+
+    <!-- ============================================================
+         DEPOIMENTOS EM VÍDEO (video/feedback*.mp4)
+         "#t=0.1" faz o navegador mostrar o 1º quadro como capa.
+    ============================================================ -->
+    <section class="bg-slate-950 px-5 py-14 sm:py-20" id="familias">
+      <div class="mx-auto max-w-4xl">
+        <h2
+          class="fade-in-element text-balance text-center text-3xl font-black leading-[1.15] tracking-tight sm:text-4xl"
+        >
+          Veja 2 das famílias que
+          <span class="text-amber-400">passaram por aqui</span>
+        </h2>
+
+        <div class="familias-grid">
+          <figure class="fade-in-element familia-video">
+            <figcaption class="familia-legenda">
+              Esposa, junto com o marido em tratamento
+            </figcaption>
+            <div class="familia-frame">
+              <video src="video/feedback.mp4#t=0.1" width="1080" height="1080" controls playsinline preload="metadata" aria-label="Depoimento em vídeo: esposa, junto com o marido em tratamento"></video>
+            </div>
+          </figure>
+          <figure class="fade-in-element familia-video">
+            <figcaption class="familia-legenda">
+              Mãe de dependente em recuperação
+            </figcaption>
+            <div class="familia-frame">
+              <video src="video/feedback2.mp4#t=0.1" width="1068" height="1080" controls playsinline preload="metadata" aria-label="Depoimento em vídeo: mãe de dependente em recuperação"></video>
+            </div>
+          </figure>
+        </div>
+
+        <!-- CTA direto para o checkout -->
+        <div class="fade-in-element mx-auto mt-10 max-w-3xl">
+          <a
+            id="pay-familias"
+            href="#"
+            data-checkout
+            class="cta-pulse group flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-lg sm:tracking-wide"
+          >
+            Quero mudança para minha casa
+            <svg
+              class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h15m0 0-6-6m6 6-6 6" />
+            </svg>
+          </a>
+          <p class="mt-3 text-center text-xs text-slate-400 sm:text-sm">
+            Acesso imediato · Pelo celular · 7 dias de garantia
+          </p>
+        </div>
+
+        <!-- Depoimento em vídeo: como ela aplicou o método -->
+        <h2
+          class="fade-in-element familia-solo-titulo text-balance text-center text-3xl font-black leading-[1.15] tracking-tight sm:text-4xl"
+        >
+          Ouça como ela aplicou o método
+          <span class="text-amber-400">dentro de casa</span>
+        </h2>
+
+        <figure class="fade-in-element familia-video familia-solo">
+          <div class="familia-frame">
+            <video src="video/feedback3.mp4#t=0.1" width="1080" height="1080" controls playsinline preload="metadata" aria-label="Depoimento em vídeo: como ela aplicou o método dentro de casa"></video>
+          </div>
+        </figure>
+
+        <!-- CTA direto para o checkout -->
+        <div class="fade-in-element mx-auto mt-10 max-w-3xl">
+          <a
+            id="pay-familias2"
+            href="#"
+            data-checkout
+            class="cta-pulse group flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-lg sm:tracking-wide"
+          >
+            Quero aplicar na minha casa
+            <svg
+              class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h15m0 0-6-6m6 6-6 6" />
+            </svg>
+          </a>
+          <p class="mt-3 text-center text-xs text-slate-400 sm:text-sm">
+            Acesso imediato · Pelo celular · 7 dias de garantia
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- Divisória entre a hero e a seção seguinte -->
     <div
@@ -590,7 +873,7 @@
         <p
           class="fade-in-element mx-auto mt-4 max-w-md text-center text-[15px] leading-relaxed text-slate-400"
         >
-          Em algum momento da sua vida você já pensou ou pensa sobre isso
+          Algo dentro de você já sabe que não dá para continuar assim. Você só não sabia por onde começar.
         </p>
 
         <div class="mt-12 grid gap-5 md:grid-cols-2 md:gap-6">
@@ -622,13 +905,13 @@
                   aria-hidden="true"
                 >
                   <path
-                    d="M2.25 18 9 11.25l4.31 4.31a11.95 11.95 0 0 1 5.81-5.52l2.13-.95"
+                    d="M2.25 6 9 12.75l4.29-4.29a11.95 11.95 0 0 1 4.3 6.43l.78 2.9"
                   />
-                  <path d="m15.6 8 5.65-.9-.9 5.65" />
+                  <path d="m18.37 17.79 3.18-5.51m-3.18 5.51-5.51-3.18" />
                 </svg>
               </span>
               <h3 class="text-[17px] font-extrabold leading-tight text-white">
-                Para você que quer mudar
+                Se é você quem está se destruindo
               </h3>
             </div>
 
@@ -641,7 +924,7 @@
                   aria-hidden="true"
                 ></span>
                 <span
-                  >Você já prometeu parar. Prometeu de novo. E de novo.</span
+                  >Você prometeu parar. Prometeu de novo. E de novo.</span
                 >
               </li>
               <li class="flex gap-3 py-3.5 first:pt-0 last:pb-0">
@@ -650,8 +933,8 @@
                   aria-hidden="true"
                 ></span>
                 <span
-                  >Acorda arrependido, e à noite está tudo igual outra
-                  vez.</span
+                  >Você acorda cheio de arrependimento. À noite, está tudo
+                  igual outra vez.</span
                 >
               </li>
               <li class="flex gap-3 py-3.5 first:pt-0 last:pb-0">
@@ -660,7 +943,8 @@
                   aria-hidden="true"
                 ></span>
                 <span
-                  >Perdeu emprego, dinheiro, respeito, gente que te amava.</span
+                  >Já perdeu emprego, dinheiro, confiança. E tem gente que
+                  parou de esperar por você.</span
                 >
               </li>
               <li class="flex gap-3 py-3.5 first:pt-0 last:pb-0">
@@ -669,8 +953,8 @@
                   aria-hidden="true"
                 ></span>
                 <span
-                  >Tem vergonha de pedir ajuda e medo de tentar e falhar de
-                  novo.</span
+                  >Tem vergonha de pedir ajuda. E medo de tentar mais uma vez
+                  e falhar.</span
                 >
               </li>
             </ul>
@@ -710,7 +994,7 @@
                 </svg>
               </span>
               <h3 class="text-[17px] font-extrabold leading-tight text-white">
-                Para famílias que estão sofrendo
+                Se é você quem está sofrendo junto
               </h3>
             </div>
 
@@ -723,8 +1007,7 @@
                   aria-hidden="true"
                 ></span>
                 <span
-                  >Já tentou conversar, brigar, chorar, ameaçar. Nada
-                  mudou.</span
+                  >Você já conversou, chorou, brigou, implorou. Nada mudou.</span
                 >
               </li>
               <li class="flex gap-3 py-3.5 first:pt-0 last:pb-0">
@@ -733,8 +1016,8 @@
                   aria-hidden="true"
                 ></span>
                 <span
-                  >Some dinheiro, some coisa dentro de casa, e você finge que
-                  não vê.</span
+                  >Já contou o dinheiro que sumiu e fingiu que não viu,
+                  porque doía demais admitir.</span
                 >
               </li>
               <li class="flex gap-3 py-3.5 first:pt-0 last:pb-0">
@@ -743,8 +1026,8 @@
                   aria-hidden="true"
                 ></span>
                 <span
-                  >Não sabe se ajuda ou se afasta — e se sente culpada dos dois
-                  jeitos.</span
+                  >Não sabe se ajuda ou se se afasta. E se sente culpada dos
+                  dois jeitos.</span
                 >
               </li>
               <li class="flex gap-3 py-3.5 first:pt-0 last:pb-0">
@@ -752,7 +1035,10 @@
                   class="mt-[9px] h-1.5 w-1.5 shrink-0 rotate-45 bg-amber-500/80"
                   aria-hidden="true"
                 ></span>
-                <span>Está adoecendo junto, sem ninguém pra te orientar.</span>
+                <span
+                  >Está adoecendo junto, e ninguém perguntou como você
+                  está.</span
+                >
               </li>
             </ul>
           </article>
@@ -795,7 +1081,7 @@
             data-scroll-cta
             class="group flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 shadow-lg shadow-amber-500/20 transition duration-200 hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/30 sm:text-lg sm:tracking-wide"
           >
-            Quero um caminho claro
+            QUERO RECUPERAR A MINHA CASA E A MINHA PAZ
             <svg
               class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
               viewBox="0 0 24 24"
@@ -810,7 +1096,7 @@
             </svg>
           </a>
           <p class="mt-3 text-center text-xs text-slate-500 sm:text-sm">
-            🙏 Não é falta de vergonha na cara, mas de um caminho claro.
+            🙏 Você não precisa de mais culpa. Precisa de um caminho que os dois consigam andar.
           </p>
         </div>
       </div>
@@ -827,14 +1113,16 @@
         <h2
           class="fade-in-element text-center text-2xl font-black leading-tight sm:text-3xl md:text-4xl"
         >
-          30 dias. Um passo por dia.<br class="hidden sm:block" />
-          <span class="text-amber-400">Para os dois lados do poço.</span>
+          Existe um segredo que quase ninguém conta.<br
+            class="hidden sm:block"
+          />
+          <span class="text-amber-400">E ele não começa pela força de vontade.</span>
         </h2>
         <p
           class="fade-in-element mx-auto mt-4 max-w-xl text-center text-slate-300"
         >
-          São 30 vídeos-guia, um por dia. Curtos e diretos — pra caber mesmo num
-          dia difícil.
+          São 30 dias em que quem usa e quem ama dão o mesmo passo, no mesmo
+          dia. Curto, pra caber até no pior dia.
         </p>
 
         <ul
@@ -864,7 +1152,7 @@
             <span class="text-2xl" aria-hidden="true">🤝</span>
             <p class="mt-2 font-extrabold text-amber-300">A Ponte do Dia</p>
             <p class="mt-1 text-xs leading-relaxed text-amber-100/80">
-              a tarefa que os dois fazem juntos
+              a tarefa que os dois fazem juntos e reconstrói a confiança
             </p>
           </li>
         </ul>
@@ -909,12 +1197,12 @@
                 <h3
                   class="mt-1 text-lg font-extrabold leading-snug text-slate-100 sm:text-xl"
                 >
-                  A verdade vem à tona — dos dois lados
+                  Cai a máscara, dos dois lados
                 </h3>
                 <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
-                  Enquanto um jura que "amanhã eu paro" e o outro repete que
-                  "não é tão grave", nada muda. A primeira semana derruba as
-                  duas mentiras.
+                  Um jura "amanhã eu paro". O outro repete "não é tão grave".
+                  Na primeira semana, as duas mentiras caem. Dói, mas vocês
+                  voltam a pisar na verdade.
                 </p>
               </div>
 
@@ -947,12 +1235,12 @@
                 <h3
                   class="mt-1 text-lg font-extrabold leading-snug text-slate-100 sm:text-xl"
                 >
-                  O ciclo que sempre traz de volta se quebra
+                  O ciclo que sempre te trouxe de volta se quebra
                 </h3>
                 <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
                   Não é falta de amor nem de força de vontade: é um padrão que
-                  se repete há anos. Aqui vocês enxergam esse padrão — e param
-                  de alimentá-lo.
+                  se repete há anos. Aqui vocês enxergam esse padrão e param de
+                  alimentá-lo.
                 </p>
               </div>
 
@@ -988,7 +1276,7 @@
                 </h3>
                 <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
                   Dinheiro, rotina, limite e respeito não voltam por promessa.
-                  Voltam por estrutura — e a casa deixa de viver em crise.
+                  Voltam por estrutura. E a casa deixa de viver em crise.
                 </p>
               </div>
 
@@ -1021,11 +1309,11 @@
                 <h3
                   class="mt-1 text-lg font-extrabold leading-snug text-slate-100 sm:text-xl"
                 >
-                  Segurar o que foi reconstruído
+                  O dia em que a vontade volta
                 </h3>
                 <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
-                  Todo mundo aguenta uns dias bons. A última semana prepara
-                  vocês para o dia em que a motivação acaba — para que ele não
+                  Todo mundo aguenta os dias bons. A última semana prepara
+                  vocês para o dia em que a motivação acaba, para que ele não
                   jogue tudo fora.
                 </p>
               </div>
@@ -1039,7 +1327,7 @@
           data-scroll-cta
           class="fade-in-element group mt-10 flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-base sm:tracking-wide"
         >
-          Começar o dia 1 hoje
+          Quero dar o primeiro passo hoje
           <svg
             class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
             viewBox="0 0 24 24"
@@ -1194,21 +1482,97 @@
               <span class="text-amber-400">"Bença"</span>
             </h2>
             <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Empresário, conselheiro e uma prova viva de que nenhuma história
-              está perdida.
+              <strong class="text-white">Eu não estou olhando de cima. Eu já
+              estive onde vocês estão.</strong>
             </p>
             <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Aos 18 anos, deu o primeiro gole. Em dois anos já era dependente
-              químico — e um ano e meio depois, morava na rua, no meio da
-              Cracolândia.
+              Aos 18 anos, dei o meu primeiro gole. Em dois anos, já era
+              dependente químico. Um ano e meio depois, eu morava na rua, no
+              meio da Cracolândia.
             </p>
             <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Mas Deus mudou a sua vida e transformou seu caráter. Hoje,
-              Jefferson é empresário, casado, pai de família e conselheiro —
-              referência para quem também busca uma virada de vida. Acredita que
-              nenhuma dor precisa ser o fim, e ensina outras pessoas a
-              reconstruírem suas próprias trajetórias.
+              Achei que a minha história tinha acabado. Não tinha. Deus mudou
+              a minha vida e transformou o meu caráter. Hoje sou empresário,
+              casado, pai de três filhos e conselheiro. Não porque eu fosse
+              forte, mas porque dei um passo por dia. Por isso criei este
+              método: nenhuma dor precisa ser o fim.
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DEPOIMENTOS — prints de WhatsApp (img/feedbacks/feedbackN.webp)
+         Para incluir mais um: copie um <figure> e a quantidade de
+         bolinhas é gerada sozinha pelo script.
+    ============================================================ -->
+    <section class="depo-section py-14 sm:py-20" id="depoimentos">
+      <div class="mx-auto max-w-4xl">
+        <div class="fade-in-element flex justify-center px-5">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-300"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+            Quem já começou
+          </span>
+        </div>
+        <h2
+          class="fade-in-element mt-5 px-5 text-center text-3xl font-black leading-[1.15] tracking-tight sm:text-4xl"
+        >
+          Depoimentos
+        </h2>
+        <p
+          class="fade-in-element mx-auto mt-4 max-w-md px-5 text-center text-[15px] leading-relaxed text-slate-400"
+        >
+          Mensagens reais de quem já deu o primeiro passo.
+        </p>
+
+        <div
+          id="depo-carousel"
+          class="fade-in-element mt-10"
+          aria-roledescription="carrossel"
+          aria-label="Depoimentos de alunos"
+        >
+          <div class="depo-track" data-depo-track tabindex="0">
+            <figure class="depo-slide">
+              <img src="img/feedbacks/feedback1.webp" width="720" height="643" alt="Depoimento: mãe que voltou a conversar com o filho depois das aulas" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="depo-slide">
+              <img src="img/feedbacks/feedback2.webp" width="720" height="806" alt="Depoimento de aluno do programa" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="depo-slide">
+              <img src="img/feedbacks/feedback3.webp" width="720" height="574" alt="Depoimento de aluno do programa" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="depo-slide">
+              <img src="img/feedbacks/feedback4.webp" width="720" height="647" alt="Depoimento de aluno do programa" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="depo-slide">
+              <img src="img/feedbacks/feedback5.webp" width="720" height="577" alt="Depoimento de aluno do programa" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="depo-slide">
+              <img src="img/feedbacks/feedback6.webp" width="720" height="552" alt="Depoimento de aluno do programa" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="depo-slide">
+              <img src="img/feedbacks/feedback7.webp" width="720" height="687" alt="Depoimento: mãe que entendeu o trauma do filho e mudou a relação com ele" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="depo-slide">
+              <img src="img/feedbacks/feedback8.webp" width="720" height="725" alt="Depoimento de aluno do programa" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+
+          <div class="mt-6 flex items-center justify-center gap-4 px-5">
+            <button type="button" class="depo-nav" data-depo-prev aria-label="Depoimento anterior">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <div class="flex flex-wrap items-center justify-center gap-2" data-depo-dots></div>
+            <button type="button" class="depo-nav" data-depo-next aria-label="Próximo depoimento">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -1336,7 +1700,7 @@
           >
             Programa completo<br />
             <span class="text-base font-bold text-slate-300 sm:text-lg"
-              >30 Dias Para Sair do Fundo do Poço</span
+              >Sua Casa Sem Vício</span
             >
           </h3>
 
@@ -1344,19 +1708,19 @@
           <p
             class="relative mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-400"
           >
-            São 30 vídeos-guia e 60 tarefas guiadas para reconstruir, um dia de
-            cada vez, o que a dependência levou embora. Comece hoje, mude em 30
-            dias.
+            30 vídeos-guia, 60 tarefas guiadas e 30 Pontes do Dia para os dois
+            fazerem juntos. Acesso imediato, pelo celular, sem precisar de
+            computador.
           </p>
 
           <!-- 4. Linha acima do preço -->
           <p
             class="mt-7 flex flex-wrap items-center justify-center gap-2 text-sm text-slate-400"
           >
-            <span class="line-through">De R$ 449</span>
+            <span class="line-through">De R$ 197</span>
             <span
               class="rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300"
-              >56% OFF</span
+              >75% OFF</span
             >
             <span>por apenas</span>
           </p>
@@ -1368,12 +1732,12 @@
             <span class="mt-1 text-2xl font-extrabold sm:mt-1.5 sm:text-3xl"
               >R$</span
             >
-            197
+            49,90
           </p>
 
           <!-- 6. Linha abaixo do preço -->
           <p class="mt-2 text-sm text-slate-400">
-            à vista ou em até 10x no cartão
+            à vista ou em até 10x no cartão. Menos de R$ 2 por dia.
           </p>
 
           <!-- 7. Botão -->
@@ -1383,7 +1747,7 @@
             data-checkout
             class="cta-pulse group mt-7 flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-5 text-center text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:text-lg sm:tracking-wide"
           >
-            Quero começar agora
+            Quero começar hoje, antes que mais um dia se perca
             <svg
               class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
               viewBox="0 0 24 24"
@@ -1400,7 +1764,7 @@
 
           <!-- 8. Selo de segurança -->
           <p class="mt-4 text-xs text-slate-400">
-            🔒 Pagamento seguro • Acesso enviado por e-mail após a confirmação
+            🔒 Pagamento seguro • Acesso enviado por e-mail logo após a confirmação
           </p>
         </div>
       </div>
@@ -1431,12 +1795,12 @@
         </span>
         <div>
           <p class="text-sm font-bold text-emerald-300">
-            Garantia de 7 dias no programa completo
+            Garantia Coragem de 7 dias
           </p>
           <p class="mt-1 text-xs leading-relaxed text-emerald-100/80">
-            Entre e comece os primeiros dias. Se sentir que não é para você, é
-            só pedir o reembolso em até 7 dias e receber seu dinheiro de volta.
-            O risco é nosso.
+            Eu sei que dar o primeiro passo dá medo. Por isso o risco é meu,
+            não seu. Se sentir que não é para você, peça o reembolso em até 7
+            dias e receba tudo de volta. Sem pergunta, sem burocracia.
           </p>
         </div>
       </div>
@@ -1463,9 +1827,10 @@
               >
             </summary>
             <p class="mt-3 text-sm leading-relaxed text-slate-400">
-              Para os dois. Tem uma parte para quem quer parar e outra para quem
-              convive e não sabe mais o que fazer. Dá para fazer junto ou cada
-              um no seu tempo.
+              Para os dois, e funciona melhor quando fazem juntos. Cada dia tem
+              uma tarefa para quem quer parar, uma para quem ama e a Ponte do
+              Dia, que une os dois. Se só um lado quiser começar, o programa
+              também funciona assim.
             </p>
           </details>
 
@@ -1482,15 +1847,12 @@
               >
             </summary>
             <p class="mt-3 text-sm leading-relaxed text-slate-400">
-              Muitas vezes ele não reconheceu a doença, mas quando você
-              reconhece por ele e passa a ter atitudes e comportamentos que
-              edificam a relação — em vez de cobrar, ameaçar ou aturar em
-              silêncio — a casa já começa a mudar, mesmo sem ele abrir um vídeo.
-              O seu lado do programa foi feito pra isso: você segue os seus 30
-              dias sozinha, aprende a sair do ciclo que não funciona, e deixa a
-              Ponte do Dia pronta pra quando ele estiver pronto pra entrar.
-              Muita família começa sozinha — e é o próprio jeito diferente de
-              agir que abre a porta pro outro lado.
+              Você pode começar sozinha. As tarefas da família funcionam sem ele.
+              Muitas vezes o primeiro a mudar é quem ama: quando você para de
+              sustentar o ciclo, a casa inteira sente, mesmo sem ele abrir um
+              vídeo. E a Ponte do Dia fica pronta para quando ele quiser entrar.
+              Não posso prometer que ele vai aceitar. Posso prometer que você
+              deixa de ficar parada.
             </p>
           </details>
 
@@ -1507,8 +1869,8 @@
               >
             </summary>
             <p class="mt-3 text-sm leading-relaxed text-slate-400">
-              Não. Funciona no celular, com internet simples. Você entra, lê o
-              passo do dia e faz.
+              Não. Tudo funciona no celular. Os vídeos são curtos de propósito:
+              cabem até no pior dia.
             </p>
           </details>
 
@@ -1525,11 +1887,30 @@
               >
             </summary>
             <p class="mt-3 text-sm leading-relaxed text-slate-400">
-              As tentativas anteriores provavelmente falharam por falta de
-              estrutura, não por falta de força de vontade. Aqui você segue um
-              caminho pronto, um passo por dia, pensado para funcionar mesmo nos
-              dias ruins — é exatamente para quem já tentou sozinho antes e não
-              conseguiu.
+              Se você tentou só na força de vontade, o problema pode não ter
+              sido você. Aqui você não depende de sentir vontade. Depende de dar
+              um passo por dia, com alguém do lado. E tem 7 dias de garantia
+              para provar isso a si mesmo, sem risco.
+            </p>
+          </details>
+
+          <details
+            class="fade-in-element rounded-xl border border-slate-800 bg-slate-900/60 p-5"
+          >
+            <summary
+              class="flex items-center justify-between gap-4 text-sm font-bold text-slate-100"
+            >
+              Isso substitui tratamento?
+              <span
+                class="faq-icon shrink-0 text-xl leading-none text-amber-400 transition-transform"
+                >+</span
+              >
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">
+              Não. É um acompanhamento de apoio, com base em fé e estrutura, e
+              não substitui médico, psicólogo ou serviço de saúde. Em caso de
+              overdose ou crise, ligue para o SAMU (192) ou procure um CAPS AD.
+              O programa pode caminhar junto com o tratamento.
             </p>
           </details>
 
@@ -1546,8 +1927,8 @@
               >
             </summary>
             <p class="mt-3 text-sm leading-relaxed text-slate-400">
-              Assim que o pagamento for confirmado, o acesso chega no seu
-              e-mail. Aí é só começar o Dia 1.
+              Na hora. Logo depois da confirmação do pagamento, você recebe o
+              acesso por e-mail e pode assistir ao Dia 1 ainda hoje.
             </p>
           </details>
         </div>
@@ -1555,8 +1936,8 @@
         <!-- Última chamada -->
         <div class="fade-in-element mt-12 text-center">
           <p class="text-lg font-extrabold leading-snug sm:text-xl">
-            Mais um mês de abandono e sofrimento<br />
-            ou 30 dias para mudar sua vida:
+            Daqui a 30 dias, você pode estar onde está hoje.<br />
+            <span class="text-amber-400">Ou ter dado 30 passos de volta para casa.</span>
           </p>
           <a
             id="pay4"
@@ -1564,7 +1945,7 @@
             data-checkout
             class="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-4 text-sm font-extrabold uppercase tracking-normal text-slate-950 transition hover:bg-amber-400 sm:w-auto sm:px-12 sm:text-base sm:tracking-wide"
           >
-            Quero começar agora
+            Sim, eu escolho os 30 dias
             <svg
               class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
               viewBox="0 0 24 24"
@@ -1588,7 +1969,7 @@
     <footer class="border-t border-slate-800 bg-slate-950 px-5 py-6">
       <div class="mx-auto max-w-3xl text-center">
         <p class="text-xs text-slate-500">
-          © <span id="ano"></span> 30 Dias Para Sair do Fundo do Poço. Todos os
+          © <span id="ano"></span> Sua Casa Sem Vício. Todos os
           direitos reservados.
         </p>
       </div>
@@ -1746,6 +2127,87 @@
           );
         }
 
+        // --- Carrossel de depoimentos ---
+        // A rolagem é nativa (scroll-snap), então o arrastar no celular já
+        // funciona sozinho; aqui só ligamos setas e bolinhas.
+        var depo = document.getElementById("depo-carousel");
+        if (depo) {
+          var track = depo.querySelector("[data-depo-track]");
+          var depoSlides = track.querySelectorAll(".depo-slide");
+          var dotsWrap = depo.querySelector("[data-depo-dots]");
+          var prevBtn = depo.querySelector("[data-depo-prev]");
+          var nextBtn = depo.querySelector("[data-depo-next]");
+          var depoDots = [];
+
+          depoSlides.forEach(function (s, k) {
+            var d = document.createElement("button");
+            d.type = "button";
+            d.className = "carousel-dot";
+            d.setAttribute("aria-label", "Ir para o depoimento " + (k + 1));
+            d.addEventListener("click", function () {
+              goTo(k);
+            });
+            dotsWrap.appendChild(d);
+            depoDots.push(d);
+          });
+
+          // Slide cujo centro está mais perto do centro da área visível
+          var activeIndex = function () {
+            var center = track.scrollLeft + track.clientWidth / 2;
+            var best = 0;
+            var bestDist = Infinity;
+            depoSlides.forEach(function (s, k) {
+              var dist = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+              if (dist < bestDist) {
+                bestDist = dist;
+                best = k;
+              }
+            });
+            return best;
+          };
+
+          var goTo = function (i) {
+            var s = depoSlides[Math.max(0, Math.min(i, depoSlides.length - 1))];
+            track.scrollTo({
+              left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2,
+            });
+          };
+
+          var update = function () {
+            var i = activeIndex();
+            depoDots.forEach(function (d, k) {
+              d.classList.toggle("is-active", k === i);
+              d.setAttribute("aria-current", k === i ? "true" : "false");
+            });
+            var max = track.scrollWidth - track.clientWidth - 2;
+            prevBtn.disabled = track.scrollLeft <= 2;
+            nextBtn.disabled = track.scrollLeft >= max;
+          };
+
+          prevBtn.addEventListener("click", function () {
+            goTo(activeIndex() - 1);
+          });
+          nextBtn.addEventListener("click", function () {
+            goTo(activeIndex() + 1);
+          });
+
+          var ticking = false;
+          track.addEventListener(
+            "scroll",
+            function () {
+              if (ticking) return;
+              ticking = true;
+              requestAnimationFrame(function () {
+                update();
+                ticking = false;
+              });
+            },
+            { passive: true },
+          );
+          window.addEventListener("resize", update);
+          update();
+        }
+
         // --- Animação de entrada ---
         var els = document.querySelectorAll(".fade-in-element");
         if ("IntersectionObserver" in window) {
@@ -1782,7 +2244,7 @@
           if (!a) return;
           track("InitiateCheckout", {
             content_name: "30 dias para sair do fundo do poco",
-            value: 197.0,
+            value: 49.9,
             currency: "BRL",
             cta_id: a.id || "sem-id",
           });
@@ -1810,6 +2272,26 @@
             cta_id: a.id || "sem-id",
           });
         });
+
+        // --- Depoimentos em vídeo: um tocando por vez, pausa ao sair da tela ---
+        var familiaVideos = document.querySelectorAll("#familias video");
+        familiaVideos.forEach(function (v) {
+          v.addEventListener("play", function () {
+            familiaVideos.forEach(function (o) {
+              if (o !== v) o.pause();
+            });
+          });
+        });
+        if ("IntersectionObserver" in window) {
+          var familiaObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (!en.isIntersecting) en.target.pause();
+            });
+          });
+          familiaVideos.forEach(function (v) {
+            familiaObs.observe(v);
+          });
+        }
 
         // --- Tarja promocional: contagem regressiva de 48h ---
         // A data em PROMO_REF_DATE e a meia-noite em que o contador zera pela
